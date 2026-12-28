@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #F6F6F4;
+  --color-surface: #FFFFFF;
+  --color-stone-subtle: #EEEEEA;
+  --color-ink: #181A18;
+  --color-granite: #525650;
+  --color-rule: #D6D6CF;
+  --color-verdigris: #233D35;
+  --color-verdigris-hover: #1A2F28;
+  --color-bronze: #8E7147;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  h1, h2 {
+    text-wrap: balance;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid #233D35;
+    outline-offset: 2px;
+  }
+}
+
+/* Tactile architectural paper drafting grid */
+.drafting-grid {
+  background-image:
+    linear-gradient(to right, rgba(24, 26, 24, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 26, 24, 0.045) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Material swatch textures (pure CSS, zero external images) */
+.swatch-kota {
+  background-color: #6B746C;
+  background-image:
+    radial-gradient(ellipse at 25% 30%, rgba(255,255,255,0.12) 0%, transparent 55%),
+    radial-gradient(ellipse at 75% 80%, rgba(20,25,22,0.22) 0%, transparent 60%),
+    linear-gradient(125deg, #747E75 0%, #636C64 48%, #586159 100%);
+}
+
+.swatch-plaster {
+  background-color: #EAE7DF;
+  background-image:
+    radial-gradient(ellipse at 20% 25%, rgba(255,255,255,0.65) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 70%, rgba(185,178,162,0.32) 0%, transparent 60%),
+    linear-gradient(160deg, #F1EFE9 0%, #E6E2D9 52%, #DFDBD0 100%);
+}
+
+.swatch-teak {
+  background-color: #7D593E;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(48, 30, 17, 0.28) 0px,
+      rgba(48, 30, 17, 0.28) 2px,
+      rgba(155, 114, 80, 0.12) 2px,
+      rgba(155, 114, 80, 0.12) 10px,
+      rgba(68, 44, 26, 0.22) 10px,
+      rgba(68, 44, 26, 0.22) 12px
+    ),
+    linear-gradient(180deg, #8B6548 0%, #6F4E35 100%);
+}
+
+.swatch-brass {
+  background-color: #9A7E54;
+  background-image:
+    repeating-linear-gradient(
+      180deg,
+      rgba(255,255,255,0.09) 0px,
+      rgba(255,255,255,0.09) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(135deg, #B99D70 0%, #8E7147 45%, #735A36 80%, #A98E62 100%);
+}
+
+.swatch-concrete {
+  background-color: #B4B5AE;
+  background-image:
+    linear-gradient(90deg, rgba(24,26,24,0.12) 0, rgba(24,26,24,0.12) 1px, transparent 1px, transparent 50%),
+    linear-gradient(180deg, rgba(24,26,24,0.08) 0, rgba(24,26,24,0.08) 1px, transparent 1px, transparent 50%),
+    radial-gradient(circle at 24% 24%, rgba(60,62,58,0.28) 0 2px, transparent 3px),
+    radial-gradient(circle at 74% 24%, rgba(60,62,58,0.28) 0 2px, transparent 3px),
+    radial-gradient(circle at 24% 74%, rgba(60,62,58,0.28) 0 2px, transparent 3px),
+    radial-gradient(circle at 74% 74%, rgba(60,62,58,0.28) 0 2px, transparent 3px),
+    linear-gradient(145deg, #C0C1BA 0%, #A9AAA3 100%);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+}
+
+.swatch-terrazzo {
+  background-color: #E3DFD7;
+  background-image:
+    radial-gradient(ellipse 6px 4px at 14% 22%, #233D35 90%, transparent 100%),
+    radial-gradient(ellipse 4px 5px at 31% 16%, #8E7147 90%, transparent 100%),
+    radial-gradient(ellipse 7px 4px at 49% 28%, #5D625B 90%, transparent 100%),
+    radial-gradient(ellipse 5px 4px at 68% 19%, #2E322E 90%, transparent 100%),
+    radial-gradient(ellipse 6px 5px at 84% 31%, #A49B8B 90%, transparent 100%),
+    radial-gradient(ellipse 4px 6px at 22% 52%, #7D766A 90%, transparent 100%),
+    radial-gradient(ellipse 6px 4px at 39% 64%, #233D35 90%, transparent 100%),
+    radial-gradient(ellipse 5px 5px at 58% 55%, #8E7147 90%, transparent 100%),
+    radial-gradient(ellipse 7px 4px at 76% 62%, #4B514B 90%, transparent 100%),
+    radial-gradient(ellipse 5px 4px at 18% 82%, #9A9284 90%, transparent 100%),
+    radial-gradient(ellipse 6px 5px at 44% 84%, #353935 90%, transparent 100%),
+    radial-gradient(ellipse 4px 5px at 66% 80%, #233D35 90%, transparent 100%),
+    radial-gradient(ellipse 6px 4px at 88% 84%, #8E7147 90%, transparent 100%),
+    linear-gradient(155deg, #EAE6DE 0%, #DDD8CE 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
